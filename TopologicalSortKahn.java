@@ -77,14 +77,14 @@ public class TopologicalSortKahn { // BFS
 
     public static void main(String[] args) {
         // Each map entry represents outgoing edges:
-        // "A" -> ["C"] means there is an edge A -> C.
+        // "CS101" -> ["CS201"] means CS101 is a prerequisite for CS201.
         Map<String, List<String>> adj = new LinkedHashMap<>();
 
-        adj.put("A", Arrays.asList("C"));
-        adj.put("B", Arrays.asList("C", "D"));
-        adj.put("C", Arrays.asList("E"));
-        adj.put("D", Arrays.asList("E"));
-        adj.put("E", Collections.emptyList());
+        adj.put("CS101", Arrays.asList("CS201"));
+        adj.put("CS102", Arrays.asList("CS201", "CS202"));
+        adj.put("CS201", Arrays.asList("CS301"));
+        adj.put("CS202", Arrays.asList("CS301"));
+        adj.put("CS301", Collections.emptyList());
 
         List<String> order = topologicalSort(adj);
 
